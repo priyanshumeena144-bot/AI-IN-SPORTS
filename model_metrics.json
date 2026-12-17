@@ -1,0 +1,55 @@
+{
+  "classifier": "RandomForestClassifier",
+  "regressor": "RandomForestRegressor",
+  "risk_accuracy": 0.9999501222006085,
+  "risk_report": {
+    "Optimal": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 11184.0
+    },
+    "Moderate": {
+      "precision": 0.9998869801084991,
+      "recall": 1.0,
+      "f1-score": 0.9999434868606951,
+      "support": 8847.0
+    },
+    "High Training Load Warning": {
+      "precision": 1.0,
+      "recall": 0.9444444444444444,
+      "f1-score": 0.9714285714285714,
+      "support": 18.0
+    },
+    "accuracy": 0.9999501222006085,
+    "macro avg": {
+      "precision": 0.9999623267028331,
+      "recall": 0.9814814814814815,
+      "f1-score": 0.9904573527630888,
+      "support": 20049.0
+    },
+    "weighted avg": {
+      "precision": 0.9999501278377919,
+      "recall": 0.9999501222006085,
+      "f1-score": 0.9999494110699926,
+      "support": 20049.0
+    }
+  },
+  "recovery_rmse": 17.064165902011467,
+  "recovery_mae": 13.910993223831426,
+  "test_rows": 20049,
+  "training_rows": 79951,
+  "dataset_rows": 100000,
+  "split_strategy": "StratifiedGroupKFold by user_id (5 folds; first fold)",
+  "synthetic_fallback": false,
+  "risk_label_counts": {
+    "Optimal": 54350,
+    "Moderate": 45546,
+    "High Training Load Warning": 104
+  },
+  "label_rules": {
+    "high": "day_strain > 15 and recovery_score < 34",
+    "moderate": "(day_strain >= 12 or recovery_score < 50), unless high",
+    "optimal": "otherwise"
+  }
+}
